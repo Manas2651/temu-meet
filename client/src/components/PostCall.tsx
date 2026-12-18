@@ -18,7 +18,7 @@ export function PostCall({ summary, onRejoin, onReturnHome }: PostCallProps) {
 
   return (
     <div className="min-h-screen bg-[#131314] text-[#e3e3e3] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-[#202124] border border-white/10 rounded-3xl p-8 text-center space-y-6 shadow-2xl">
+      <div className="animate-pop-in max-w-md w-full bg-[#202124] border border-white/10 rounded-3xl p-8 text-center space-y-6 shadow-2xl">
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold text-white">{headline}</h1>
           <p className="text-sm text-[#9aa0a6] font-mono">{summary.code}</p>
