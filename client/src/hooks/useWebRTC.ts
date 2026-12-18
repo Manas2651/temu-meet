@@ -17,6 +17,8 @@ function getIceServers(): RTCIceServer[] {
   const servers: RTCIceServer[] = [
     { urls: 'stun:stun.l.google.com:19302' },
     { urls: 'stun:stun1.l.google.com:19302' },
+    { urls: 'stun:stun2.l.google.com:19302' },
+    { urls: 'stun:stun.cloudflare.com:3478' },
   ];
   const turnUrl = import.meta.env.VITE_TURN_URL;
   if (turnUrl) {
@@ -252,7 +254,10 @@ export function useWebRTC({
   useEffect(() => {
     const socket = io(SIGNALING_URL, {
       transports: ['websocket', 'polling'],
-      reconnectionAttempts: 8,
+      reconnectionAttempts: 20,
+      reconnectionDelay: 1500,
+      reconnectionDelayMax: 5000,
+      timeout: 45000,
     });
     socketRef.current = socket;
 

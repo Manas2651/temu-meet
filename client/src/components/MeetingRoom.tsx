@@ -220,6 +220,13 @@ export function MeetingRoom({
         </div>
       )}
 
+      {connectionState === 'connecting' && (
+        <div className="px-4 py-2 bg-blue-500/15 border-b border-blue-500/30 text-blue-200 text-xs flex items-center justify-center gap-2 shrink-0">
+          <Loader2 className="w-3.5 h-3.5 text-blue-400 animate-spin" />
+          Connecting to signaling server (free-tier servers may take ~30s to wake up)...
+        </div>
+      )}
+
       {connectionState === 'reconnecting' && (
         <div className="px-4 py-2 bg-amber-500/20 border-b border-amber-500/30 text-amber-200 text-xs flex items-center justify-center gap-2 shrink-0">
           <WifiOff className="w-4 h-4 text-amber-400" />
