@@ -19,6 +19,16 @@ function getIceServers(): RTCIceServer[] {
     { urls: 'stun:stun1.l.google.com:19302' },
     { urls: 'stun:stun2.l.google.com:19302' },
     { urls: 'stun:stun.cloudflare.com:3478' },
+    // Free public OpenRelay TURN fallback for symmetric NAT / mobile networks
+    {
+      urls: [
+        'turn:openrelay.metered.ca:80',
+        'turn:openrelay.metered.ca:443',
+        'turn:openrelay.metered.ca:443?transport=tcp',
+      ],
+      username: 'openrelayproject',
+      credential: 'openrelayproject',
+    },
   ];
   const turnUrl = import.meta.env.VITE_TURN_URL;
   if (turnUrl) {
@@ -173,22 +183,20 @@ export function useWebRTC({
       };
 
       pc.ontrack = (event) => {
-        const [inboundStream] = event.streams;
-        if (inboundStream) {
-          setRemoteStreams((prev) => {
-            const next = new Map(prev);
-            next.set(peerId, inboundStream);
-            return next;
-          });
-        } else {
-          setRemoteStreams((prev) => {
-            const next = new Map(prev);
-            const existing = next.get(peerId) || new MediaStream();
-            existing.addTrack(event.track);
-            next.set(peerId, existing);
-            return next;
-          });
-        }
+        const inboundStream = event.streams[0];
+        setRemoteStreams((prev) => {
+          const next = new Map(prev);
+          if (inboundStream) {
+            next.set(peerId, new MediaStream(inboundStream.getTracks()));
+          } else {
+            const existing = next.get(peerId);
+            const tracks = existing
+              ? Array.from(new Set([...existing.getTracks(), event.track]))
+              : [event.track];
+            next.set(peerId, new MediaStream(tracks));
+          }
+          return next;
+        });
       };
 
       pc.oniceconnectionstatechange = () => {
@@ -204,9 +212,18 @@ export function useWebRTC({
       };
 
       pc.onnegotiationneeded = async () => {
+        // Prevent initial offer glare: only the designated offerer initiates the first offer
+        if (!initiateOffer && !pc.currentRemoteDescription) {
+          return;
+        }
+        if (entry.makingOffer || pc.signalingState !== 'stable') {
+          return;
+        }
         try {
           entry.makingOffer = true;
-          await pc.setLocalDescription();
+          const offer = await pc.createOffer();
+          if (pc.signalingState !== 'stable') return;
+          await pc.setLocalDescription(offer);
           if (pc.localDescription) {
             socketRef.current?.emit('webrtc:offer', {
               to: peerId,

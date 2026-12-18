@@ -33,6 +33,9 @@ export function VideoTile({
     const el = videoRef.current;
     if (!el) return;
     el.srcObject = stream;
+    if (stream) {
+      el.play().catch(() => {});
+    }
 
     if (!isSelf && speakerId && 'setSinkId' in el) {
       const sinkEl = el as HTMLVideoElement & { setSinkId?: (id: string) => Promise<void> };
@@ -75,7 +78,7 @@ export function VideoTile({
           participant.screenSharing ? 'object-contain bg-black' : 'object-cover'
         } ${isSelf && !participant.screenSharing ? 'scale-x-[-1]' : ''} ${
           backgroundBlur && isSelf && !participant.screenSharing ? 'blur-[2px] brightness-95' : ''
-        } ${hasVideo ? 'block' : 'hidden'}`}
+        } ${hasVideo ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       />
 
       {!hasVideo && (
