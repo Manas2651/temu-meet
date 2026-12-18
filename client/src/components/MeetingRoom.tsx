@@ -205,7 +205,7 @@ export function MeetingRoom({
     <div className="h-screen bg-[#131314] text-[#e3e3e3] flex flex-col overflow-hidden">
       {/* Top Status Banners */}
       {screenSharing && (
-        <div className="px-4 py-2 bg-blue-600 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-4 shrink-0">
+        <div className="animate-slide-down px-4 py-2 bg-blue-600 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-4 shrink-0">
           <span className="flex items-center gap-2">
             <Monitor className="w-4 h-4" />
             You are presenting your screen to everyone
@@ -281,7 +281,7 @@ export function MeetingRoom({
 
           {/* Captions Overlay */}
           {captionsEnabled && (
-            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 max-w-2xl w-[90%] z-20">
+            <div className="animate-pop-in pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 max-w-2xl w-[90%] z-20">
               <div className="bg-black/80 backdrop-blur-md border border-white/10 text-white text-sm px-4 py-2.5 rounded-xl text-center shadow-xl">
                 {captionText || 'Live captions enabled'}
               </div>

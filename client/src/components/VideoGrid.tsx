@@ -73,7 +73,7 @@ export function VideoGrid({
 
         {/* Picture-in-Picture self-view */}
         {showPipSelf && (
-          <div className="absolute bottom-5 right-5 w-44 sm:w-56 aspect-video shadow-2xl z-10 rounded-2xl">
+          <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 w-32 sm:w-44 md:w-56 aspect-video shadow-2xl z-10 rounded-2xl transition-all duration-200">
             <VideoTile
               participant={selfParticipant}
               stream={getStream(selfParticipant)}

@@ -60,7 +60,7 @@ export function VideoTile({
 
   return (
     <div
-      className={`group relative w-full h-full rounded-2xl overflow-hidden bg-[#202124] border transition-all duration-150 ${
+      className={`animate-tile-in group relative w-full h-full rounded-2xl overflow-hidden bg-[#202124] border transition-all duration-200 ${
         isSpeaking && participant.audioEnabled
           ? 'border-blue-400 ring-2 ring-blue-400/50'
           : 'border-white/10'

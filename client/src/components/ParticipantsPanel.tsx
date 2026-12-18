@@ -56,7 +56,7 @@ export function ParticipantsPanel({
   };
 
   return (
-    <aside className="w-full sm:w-80 lg:w-96 h-full bg-[#202124] border-l border-white/10 flex flex-col">
+    <aside className="fixed inset-0 z-40 sm:static sm:inset-auto sm:z-auto w-full sm:w-80 lg:w-96 h-full bg-[#202124] border-l border-white/10 flex flex-col animate-drawer-in shadow-2xl sm:shadow-none">
       <div className="px-4 py-3.5 border-b border-white/10 flex items-center justify-between">
         <h2 className="text-sm font-semibold text-white">People ({participants.length})</h2>
         <button

@@ -87,7 +87,7 @@ export function ControlBar({
   const [showShareMenu, setShowShareMenu] = useState(false);
 
   return (
-    <footer className="relative px-4 py-3 bg-[#131314] border-t border-white/10 flex items-center justify-between gap-2 select-none">
+    <footer className="relative px-2 sm:px-4 py-2.5 sm:py-3 bg-[#131314] border-t border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 select-none">
       {/* Left: Room code & recording badge */}
       <div className="hidden md:flex items-center gap-3 min-w-0">
         <span className="text-sm font-medium text-[#e3e3e3] font-mono">{roomCode}</span>
@@ -100,13 +100,13 @@ export function ControlBar({
       </div>
 
       {/* Center: Primary Call Controls */}
-      <div className="flex items-center gap-2 sm:gap-2.5 mx-auto">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 mx-auto">
         <button
           type="button"
           onClick={onToggleAudio}
           title={audioEnabled ? 'Mute (Ctrl/Cmd+D)' : 'Unmute (Ctrl/Cmd+D)'}
           aria-label={audioEnabled ? 'Mute microphone' : 'Unmute microphone'}
-          className={`w-11 h-11 rounded-full flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
+          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
             audioEnabled
               ? 'bg-[#303134] hover:bg-[#3c4043] text-white'
               : 'bg-red-600 hover:bg-red-500 text-white'
@@ -120,7 +120,7 @@ export function ControlBar({
           onClick={onToggleVideo}
           title={videoEnabled ? 'Turn off camera (Ctrl/Cmd+E)' : 'Turn on camera (Ctrl/Cmd+E)'}
           aria-label={videoEnabled ? 'Turn off camera' : 'Turn on camera'}
-          className={`w-11 h-11 rounded-full flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
+          className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
             videoEnabled
               ? 'bg-[#303134] hover:bg-[#3c4043] text-white'
               : 'bg-red-600 hover:bg-red-500 text-white'
@@ -145,7 +145,7 @@ export function ControlBar({
             }}
             title={screenSharing ? 'Stop presenting' : 'Present screen'}
             aria-label={screenSharing ? 'Stop presenting' : 'Present screen'}
-            className={`w-11 h-11 rounded-full flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
+            className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-400 cursor-pointer ${
               screenSharing
                 ? 'bg-blue-600 hover:bg-blue-500 text-white'
                 : 'bg-[#303134] hover:bg-[#3c4043] text-white'
@@ -155,7 +155,7 @@ export function ControlBar({
           </button>
 
           {showShareMenu && !screenSharing && (
-            <div className="absolute bottom-14 left-1/2 -translate-x-1/2 w-56 bg-[#202124] border border-white/15 rounded-2xl p-1.5 shadow-2xl z-30">
+            <div className="animate-pop-in absolute bottom-14 left-1/2 -translate-x-1/2 w-56 bg-[#202124] border border-white/15 rounded-2xl p-1.5 shadow-2xl z-30">
               <button
                 type="button"
                 onClick={() => {
@@ -212,7 +212,7 @@ export function ControlBar({
           </button>
 
           {showReactions && (
-            <div className="absolute bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#202124] border border-white/15 rounded-full px-2.5 py-1.5 shadow-2xl z-30">
+            <div className="animate-pop-in absolute bottom-14 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-[#202124] border border-white/15 rounded-full px-2.5 py-1.5 shadow-2xl z-30">
               {REACTION_EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
@@ -262,7 +262,7 @@ export function ControlBar({
           </button>
 
           {showMore && (
-            <div className="absolute bottom-14 right-0 w-60 bg-[#202124] border border-white/15 rounded-2xl p-2 shadow-2xl z-30 space-y-1">
+            <div className="animate-pop-in absolute bottom-14 right-0 w-60 bg-[#202124] border border-white/15 rounded-2xl p-2 shadow-2xl z-30 space-y-1">
               <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#9aa0a6]">
                 Layout
               </div>
