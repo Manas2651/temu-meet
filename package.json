@@ -1,0 +1,14 @@
+{
+  "name": "advent-meet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Meet-style full-stack video conferencing app with WebRTC, Socket.IO, React, TypeScript, and Tailwind CSS",
+  "scripts": {
+    "dev": "concurrently -n SERVER,CLIENT -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

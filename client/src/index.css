@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-140px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-200px) scale(0.9);
+  }
+}
+
+.animate-float-reaction {
+  animation: float-up 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle dark scrollbar for side panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3c4043;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5f6368;
+}

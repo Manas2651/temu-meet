@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: advent-meet-signaling
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: CLIENT_ORIGIN
+        sync: false
